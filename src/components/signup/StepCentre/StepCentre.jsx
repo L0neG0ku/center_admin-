@@ -3,6 +3,7 @@ import Button from "../../ui/Button/Button.jsx";
 import ChoiceGroup from "../../ui/ChoiceGroup/ChoiceGroup.jsx";
 import Icon from "../../../icons/Icon.jsx";
 import FormSection from "../FormSection/FormSection.jsx";
+import { isShortenedMapLink, parseCoordinates } from "../../../utils/coordinates.js";
 import {
   ageGroups,
   centreTypes,
@@ -28,6 +29,24 @@ export default function StepCentre({
   verificationRequired = true,
 }) {
   const hasPreschool = values.centreType === "Preschool" || values.centreType === "Both";
+
+  /**
+   * Say whether the paste was readable, because the consequence is invisible
+   * otherwise.
+   *
+   * Coordinates are what puts a centre in "centres near me" — a parent who
+   * sorts by distance never sees an unpinned centre ranked, however close it
+   * is. An owner pasting a short link has no way to know they have just
+   * opted out of that, so the field says so while they can still fix it.
+   */
+  const parsedPin = parseCoordinates(values.mapPin);
+  const mapPinHint = !values.mapPin
+    ? "Helps parents find the exact entrance. You can also set this on our call."
+    : parsedPin
+      ? `Location read: ${parsedPin.latitude}, ${parsedPin.longitude} — parents searching nearby will see your centre ranked by distance.`
+      : isShortenedMapLink(values.mapPin)
+        ? "That is a shortened link, so we cannot read the location from it yet. Open it in Maps, right-click the centre and paste the coordinates instead — or leave it and we will set it on our call."
+        : "We could not read coordinates from that. Right-click your centre in Google Maps and click the numbers to copy them.";
   const hasDaycare = values.centreType === "Daycare" || values.centreType === "Both";
 
   return (
@@ -130,7 +149,7 @@ export default function StepCentre({
             placeholder="Paste a Google Maps link, or coordinates"
             value={values.mapPin}
             onChange={set("mapPin")}
-            hint="Helps parents find the exact entrance. You can also set this on our call."
+            hint={mapPinHint}
           />
         </div>
       </FormSection>

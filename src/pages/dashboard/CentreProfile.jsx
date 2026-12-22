@@ -41,6 +41,7 @@ const CENTRE_TYPE = {
   DAYCARE: "Daycare",
   PRESCHOOL: "Preschool",
   BOTH: "Preschool + Daycare",
+  ACTIVITY: "Activity centre",
 };
 
 const OWNERSHIP = { INDEPENDENT: "Independent", FRANCHISE: "Franchise" };
@@ -395,6 +396,29 @@ function DetailsTab({ centre, address, editable, onSaved }) {
         </div>
         <div style={{ marginTop: 14 }}>
           <Fact label="Address" value={address} />
+        </div>
+        {/* Coordinates are set by the Kribble team, not here — `PATCH
+            /daycares/me` is locked once a centre leaves draft, so this page
+            can only report the state. It is worth reporting: an unpinned
+            centre is missing from every "near me" search, and an owner has
+            no other way to discover that. */}
+        <div style={{ marginTop: 14 }}>
+          <Fact
+            label="Map pin"
+            value={
+              centre.latitude != null && centre.longitude != null ? (
+                <>
+                  Set · parents can find you by distance{" "}
+                  <Tag tone="green">On the map</Tag>
+                </>
+              ) : (
+                <>
+                  Not set — you will not appear when parents search by distance.{" "}
+                  Contact support with your exact location.
+                </>
+              )
+            }
+          />
         </div>
       </Panel>
 

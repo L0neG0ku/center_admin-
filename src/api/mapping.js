@@ -17,7 +17,13 @@
  *                free text is simply another entry in it.
  *   4. Empties — an empty string must be OMITTED, never sent. The API
  *                validates enums and patterns, and "" fails both.
+ *   5. Map pin — one form field becomes up to three wire fields. The text
+ *                goes to `map_pin_url` as typed, and if it contains readable
+ *                coordinates they ALSO go to `latitude`/`longitude`, which
+ *                is what the parent app sorts on. See utils/coordinates.js.
  */
+
+import { parseCoordinates } from "../utils/coordinates.js";
 
 /**
  * The signup UI identifies documents and photo slots by lowercase local ids
@@ -138,6 +144,14 @@ export function buildCentrePayload(values = {}) {
     state: trimmed(v.state),
     pincode: trimmed(v.pincode),
     map_pin_url: trimmed(v.mapPin),
+    // The same paste, read as numbers where that is possible.
+    //
+    // null here means the key is dropped entirely by the null-strip below,
+    // which is exactly what an unreadable paste should do: it must not clear
+    // a pin that ops already set by hand. A short link therefore leaves the
+    // stored coordinates alone and keeps the text for someone to resolve.
+    latitude: parseCoordinates(v.mapPin)?.latitude ?? null,
+    longitude: parseCoordinates(v.mapPin)?.longitude ?? null,
 
     working_days: Array.isArray(v.workingDays) && v.workingDays.length ? v.workingDays : null,
     open_time: trimmed(v.openTime),
