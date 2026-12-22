@@ -310,6 +310,40 @@ export const revokeGuardianInvite = (childId, inviteId) =>
   );
 
 
+/* Admissions — families who have asked for a place but are not yet children.
+
+   This is the step before everything else on this dashboard. A parent finds
+   the centre in the Kribble app, applies, and lands here. Accepting is not a
+   message: it creates the child, enrols them in the room chosen below and
+   sends the guardian invite, exactly as adding a family by hand does. */
+
+/** The queue. Pass `{ status: "SUBMITTED" }` for the ones awaiting an answer. */
+export const listApplications = (params, options) =>
+  get(`/daycares/me/applications${query(params)}`, options);
+
+export const getApplication = (publicId, options) =>
+  get(`/daycares/me/applications/${encodeURIComponent(publicId)}`, options);
+
+/**
+ * Offer the place.
+ *
+ * `payload` is `{ classroom_id, fee_plan }` — the two things the parent could
+ * not supply. Returns the application, the new child's public id and the
+ * invite, so the screen can say where the invitation went.
+ */
+export const acceptApplication = (publicId, payload) =>
+  post(
+    `/daycares/me/applications/${encodeURIComponent(publicId)}/accept`,
+    payload
+  );
+
+/** `reason` is required and the parent reads it. */
+export const declineApplication = (publicId, reason) =>
+  post(`/daycares/me/applications/${encodeURIComponent(publicId)}/decline`, {
+    reason,
+  });
+
+
 /* Fees. A plan is what a place costs; an invoice is one month of it for one
    child. The two are deliberately separate — changing a plan next term must
    not rewrite what a family was already billed, so an invoice carries its own
