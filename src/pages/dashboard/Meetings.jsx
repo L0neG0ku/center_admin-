@@ -123,9 +123,9 @@ export default function Meetings() {
     try {
       await fn();
       listCall.reload();
-      toast.show(label);
+      toast(label);
     } catch (error) {
-      toast.show(error?.message || "That did not go through.", "error");
+      toast(error?.message || "That did not go through.", "error");
     }
   }
 

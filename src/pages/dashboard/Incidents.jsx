@@ -93,9 +93,9 @@ export default function Incidents() {
       await review.run(reviewing.id, payload);
       setReviewing(null);
       listCall.reload();
-      toast.show("Signed off.");
+      toast("Signed off.");
     } catch (error) {
-      toast.show(error?.message || "Could not sign that off.", "error");
+      toast(error?.message || "Could not sign that off.", "error");
     }
   }
 

@@ -1267,6 +1267,17 @@
   color: #6ee7a8;
 }
 
+/* A failure does not get the green tick. The card keeps the dark background
+   so it still reads as a toast rather than a banner, and the icon and left
+   edge carry the difference. */
+.toast--error {
+  border-left: 3px solid var(--danger);
+}
+
+.toast--error svg {
+  color: #fca5a5;
+}
+
 @keyframes toast-in {
   from {
     transform: translateY(10px);

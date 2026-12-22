@@ -85,9 +85,9 @@ export default function Announcements() {
       await send.run(form);
       setComposing(false);
       listCall.reload();
-      toast.show("Announcement sent.");
+      toast("Announcement sent.");
     } catch (error) {
-      toast.show(error?.message || "Could not send that.", "error");
+      toast(error?.message || "Could not send that.", "error");
     }
   }
 
@@ -96,7 +96,7 @@ export default function Announcements() {
       await pin.run(item.id, !item.is_pinned);
       listCall.reload();
     } catch (error) {
-      toast.show(error?.message || "Could not pin that.", "error");
+      toast(error?.message || "Could not pin that.", "error");
     }
   }
 
@@ -112,9 +112,9 @@ export default function Announcements() {
     try {
       await withdraw.run(item.id);
       listCall.reload();
-      toast.show("Withdrawn.");
+      toast("Withdrawn.");
     } catch (error) {
-      toast.show(error?.message || "Could not withdraw that.", "error");
+      toast(error?.message || "Could not withdraw that.", "error");
     }
   }
 

@@ -127,9 +127,9 @@ export default function Badges() {
       await save.run(editing?.id, payload);
       setEditing(null);
       badgesCall.reload();
-      toast.show(editing?.id ? "Saved." : "Badge added.");
+      toast(editing?.id ? "Saved." : "Badge added.");
     } catch (error) {
-      toast.show(error?.message || "Could not save that.", "error");
+      toast(error?.message || "Could not save that.", "error");
     }
   }
 
@@ -138,9 +138,9 @@ export default function Badges() {
       await remove.run(removing.id);
       setRemoving(null);
       badgesCall.reload();
-      toast.show("Deleted.");
+      toast("Deleted.");
     } catch (error) {
-      toast.show(error?.message || "Could not delete that.", "error");
+      toast(error?.message || "Could not delete that.", "error");
     }
   }
 
@@ -148,9 +148,9 @@ export default function Badges() {
     try {
       await save.run(null, { ...suggestion, position: badges.length });
       badgesCall.reload();
-      toast.show(`${suggestion.name} added.`);
+      toast(`${suggestion.name} added.`);
     } catch (error) {
-      toast.show(error?.message || "Could not add that.", "error");
+      toast(error?.message || "Could not add that.", "error");
     }
   }
 
@@ -286,9 +286,9 @@ export default function Badges() {
                     try {
                       await unaward.run(award.id);
                       awardsCall.reload();
-                      toast.show("Taken back.");
+                      toast("Taken back.");
                     } catch (error) {
-                      toast.show(error?.message || "Could not do that.", "error");
+                      toast(error?.message || "Could not do that.", "error");
                     }
                   }}
                 />
@@ -344,9 +344,9 @@ async function handleSaveToggle(badge, save, call, toast) {
   try {
     await save.run(badge.id, { is_active: !badge.is_active });
     call.reload();
-    toast.show(badge.is_active ? "Turned off." : "Turned back on.");
+    toast(badge.is_active ? "Turned off." : "Turned back on.");
   } catch (error) {
-    toast.show(error?.message || "Could not change that.", "error");
+    toast(error?.message || "Could not change that.", "error");
   }
 }
 

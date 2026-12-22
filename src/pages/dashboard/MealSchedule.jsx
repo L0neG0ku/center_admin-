@@ -168,9 +168,9 @@ export default function MealSchedule() {
       );
       setEdits(null);
       listCall.reload();
-      toast.show("Mealtimes saved. Families see these now.");
+      toast("Mealtimes saved. Families see these now.");
     } catch (error) {
-      toast.show(error?.message || "Could not save the mealtimes.", "error");
+      toast(error?.message || "Could not save the mealtimes.", "error");
     }
   }
 

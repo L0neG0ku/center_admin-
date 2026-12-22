@@ -120,9 +120,9 @@ export default function Observations() {
       await remove.run(removing.id);
       setRemoving(null);
       listCall.reload();
-      toast.show("Removed.");
+      toast("Removed.");
     } catch (error) {
-      toast.show(error?.message || "Could not remove that.", "error");
+      toast(error?.message || "Could not remove that.", "error");
     }
   }
 

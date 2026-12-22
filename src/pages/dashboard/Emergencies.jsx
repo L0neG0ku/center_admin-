@@ -101,11 +101,11 @@ export default function Emergencies() {
       await raise.run(payload);
       setRaising(false);
       listCall.reload();
-      toast.show("Alert sent to every family and all staff.");
+      toast("Alert sent to every family and all staff.");
     } catch (error) {
       /* Said as a failure. An owner who believes families have been told will
          stop trying other ways to tell them. */
-      toast.show(error?.message || "The alert was NOT sent.", "error");
+      toast(error?.message || "The alert was NOT sent.", "error");
     }
   }
 
@@ -114,9 +114,9 @@ export default function Emergencies() {
       await resolve.run(resolving.id, text);
       setResolving(null);
       listCall.reload();
-      toast.show("All-clear sent.");
+      toast("All-clear sent.");
     } catch (error) {
-      toast.show(error?.message || "Could not send the all-clear.", "error");
+      toast(error?.message || "Could not send the all-clear.", "error");
     }
   }
 

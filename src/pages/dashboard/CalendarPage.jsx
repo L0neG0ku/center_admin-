@@ -84,9 +84,9 @@ export default function CalendarPage() {
       await create.run(payload);
       setComposing(false);
       listCall.reload();
-      toast.show("Event added.");
+      toast("Event added.");
     } catch (error) {
-      toast.show(error?.message || "Could not add that.", "error");
+      toast(error?.message || "Could not add that.", "error");
     }
   }
 
@@ -97,9 +97,9 @@ export default function CalendarPage() {
     try {
       await remove.run(event.id);
       listCall.reload();
-      toast.show("Deleted.");
+      toast("Deleted.");
     } catch (error) {
-      toast.show(error?.message || "Could not delete that.", "error");
+      toast(error?.message || "Could not delete that.", "error");
     }
   }
 
