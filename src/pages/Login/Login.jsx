@@ -7,7 +7,7 @@ import Checkbox from "../../components/ui/Checkbox/Checkbox.jsx";
 import Button from "../../components/ui/Button/Button.jsx";
 import GoogleMark from "../../components/ui/GoogleMark/GoogleMark.jsx";
 import Icon from "../../icons/Icon.jsx";
-import { sendLoginOtp } from "../../api/endpoints.js";
+import { requestPasswordReset, sendLoginOtp } from "../../api/endpoints.js";
 import { loginFeatures } from "../../data/login.js";
 import "./Login.css";
 
@@ -39,6 +39,31 @@ export default function Login() {
     // empty shell to someone whose centre is still under review.
     const target = location.state?.from || "/status";
     navigate(target, { replace: true });
+  };
+
+  /**
+   * Email a reset link to whatever is in the email field.
+   *
+   * The reply is identical for a real account, an unknown address and a
+   * request inside the cooldown, so this never branches on it — branching
+   * would turn the login page into a way to find out who has an account.
+   */
+  const handleForgotPassword = async () => {
+    const target = email.trim();
+    if (!target) {
+      setMode("email");
+      setNotice("Enter your email address above and tap Forgot password again.");
+      return;
+    }
+    try {
+      await requestPasswordReset(target);
+    } catch {
+      // Swallowed on purpose: a failure here is still the same message. A
+      // different one would say something about the address.
+    }
+    setNotice(
+      "If that email has a Kribble account, we've sent a reset link. It expires in 2 hours."
+    );
   };
 
   const handleSendCode = async () => {
@@ -265,7 +290,7 @@ export default function Login() {
           <button
             type="button"
             className="login__forgot"
-            onClick={() => setNotice("Password resets are handled by the Kribble team — give us a call and we'll sort it.")}
+            onClick={handleForgotPassword}
           >
             Forgot password?
           </button>

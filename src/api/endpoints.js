@@ -110,6 +110,38 @@ export async function activateAccount(token, newPassword) {
 export const resendActivation = (email) =>
   post("/auth/activation/resend", { email }, { auth: false });
 
+
+/* ---------- Password reset ---------- */
+
+/**
+ * Emails a one-time reset link.
+ *
+ * Always 200 with the same message, for a real account, an unknown address,
+ * an owner who has never activated, or a request inside the cooldown. That
+ * is the point: branching on it would turn this into a way to discover which
+ * emails have Kribble accounts. Show the message and nothing else.
+ */
+export const requestPasswordReset = (email) =>
+  post("/auth/password/forgot", { email }, { auth: false });
+
+/** Checks a reset link WITHOUT spending it, so the page can name the account. */
+export const verifyPasswordResetToken = (token, options) =>
+  post("/auth/password/reset/verify", { token }, { ...options, auth: false });
+
+/**
+ * Spends the link and signs them in, so they land on the dashboard rather
+ * than on another login form. Every session opened before this is revoked.
+ */
+export async function resetPassword(token, newPassword) {
+  const data = await post(
+    "/auth/password/reset",
+    { token, new_password: newPassword },
+    { auth: false }
+  );
+  setTokens(data);
+  return data;
+}
+
 export const getMe = (options) => get("/auth/me", options);
 
 /**

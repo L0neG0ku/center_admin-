@@ -5,6 +5,7 @@ import Demo from "./pages/Demo/Demo.jsx";
 import Signup from "./pages/Signup/Signup.jsx";
 import Login from "./pages/Login/Login.jsx";
 import Activate from "./pages/Activate/Activate.jsx";
+import ResetPassword from "./pages/ResetPassword/ResetPassword.jsx";
 import Status from "./pages/Status/Status.jsx";
 import ComingSoon from "./pages/ComingSoon/ComingSoon.jsx";
 import { RequireAuth } from "./auth/AuthContext.jsx";
@@ -45,6 +46,7 @@ export default function App() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/login" element={<Login />} />
       <Route path="/activate" element={<Activate />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Public: the link a centre sends families. The parent has not
           signed in - that is why they are here. */}
